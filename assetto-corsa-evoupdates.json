@@ -43,7 +43,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all /usr/bin/wineboot --init --update; WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" /usr/bin/wineserver -w; test -s \\\"{{$FullRootDir}}.wine/system.reg\\\"\"",
+        "UpdateSourceArgs": "-c \"P=\\\"{{$FullRootDir}}.wine\\\"; if [[ -s \\\"$P/system.reg\\\" ]]; then echo \\\"Wine is already set up, skipping\\\"; exit 0; fi; export WINEPREFIX=\\\"$P\\\" WINEARCH=win64 WINEDEBUG=-all WINEDLLOVERRIDES=\\\"mscoree,mshtml=;winemenubuilder.exe=d\\\"; timeout -k 10 300 xvfb-run -a /usr/bin/wineboot --init; timeout -k 10 60 /usr/bin/wineserver -w || /usr/bin/wineserver -k; if [[ -s \\\"$P/system.reg\\\" ]]; then echo \\\"Wine is ready\\\"; else echo \\\"ERROR: Wine setup failed\\\"; exit 1; fi\"",
         "SkipOnFailure": false
     }
 ]
