@@ -124,7 +124,7 @@
         "DisplayName": "Event Type",
         "Category": "Assetto Corsa EVO:sports_motorsports",
         "Subcategory": "Event:sports_score:2",
-        "Description": "Practice only, or a full race weekend",
+        "Description": "Practice, race weekend or free roam",
         "Keywords": "eventType",
         "FieldName": "eventType",
         "InputType": "enum",
@@ -134,14 +134,15 @@
         "DefaultValue": "practice",
         "EnumValues": {
             "practice": "Practice",
-            "weekend": "Race Weekend"
+            "weekend": "Race Weekend",
+            "freeroam": "Free Roam (Eifel Freeroam)"
         }
     },
     {
         "DisplayName": "Track",
         "Category": "Assetto Corsa EVO:sports_motorsports",
         "Subcategory": "Event:sports_score:2",
-        "Description": "Track and layout",
+        "Description": "Practice and race weekend. Free Roam always uses Eifel Freeroam",
         "Keywords": "track",
         "FieldName": "track",
         "InputType": "enum",
@@ -384,7 +385,7 @@
         "DisplayName": "Time Multiplier",
         "Category": "Assetto Corsa EVO:sports_motorsports",
         "Subcategory": "Sessions:schedule:3",
-        "Description": "Speed of in-game time",
+        "Description": "Practice and race weekend",
         "Keywords": "timeMultiplier",
         "FieldName": "timeMultiplier",
         "InputType": "number",
@@ -427,6 +428,130 @@
         "EnumValues": {
             "False": "false",
             "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Hour of the Day",
+        "Category": "Assetto Corsa EVO:sports_motorsports",
+        "Subcategory": "FreeRoam:route:4",
+        "Description": "In-game hour, 0-23",
+        "Keywords": "freeRoamHour",
+        "FieldName": "freeRoamHour",
+        "InputType": "number",
+        "IsFlagArgument": false,
+        "ParamFieldName": "freeRoamHour",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "16",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Minute of the Day",
+        "Category": "Assetto Corsa EVO:sports_motorsports",
+        "Subcategory": "FreeRoam:route:4",
+        "Description": "0-59",
+        "Keywords": "freeRoamMinute",
+        "FieldName": "freeRoamMinute",
+        "InputType": "number",
+        "IsFlagArgument": false,
+        "ParamFieldName": "freeRoamMinute",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "0",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Time Multiplier",
+        "Category": "Assetto Corsa EVO:sports_motorsports",
+        "Subcategory": "FreeRoam:route:4",
+        "Description": "1-48",
+        "Keywords": "freeRoamTimeMultiplier",
+        "FieldName": "freeRoamTimeMultiplier",
+        "InputType": "number",
+        "IsFlagArgument": false,
+        "ParamFieldName": "freeRoamTimeMultiplier",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "1",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Traffic Behaviour",
+        "Category": "Assetto Corsa EVO:sports_motorsports",
+        "Subcategory": "FreeRoam:route:4",
+        "Description": "Only used with AI traffic",
+        "Keywords": "trafficMode",
+        "FieldName": "trafficMode",
+        "InputType": "enum",
+        "IsFlagArgument": false,
+        "ParamFieldName": "trafficMode",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "Standard",
+        "EnumValues": {
+            "Standard": "Standard",
+            "Realistic": "Realistic"
+        }
+    },
+    {
+        "DisplayName": "Traffic Quantity",
+        "Category": "Assetto Corsa EVO:sports_motorsports",
+        "Subcategory": "FreeRoam:route:4",
+        "Description": "Traffic can crash this server build",
+        "Keywords": "trafficQuantity",
+        "FieldName": "trafficQuantity",
+        "InputType": "enum",
+        "IsFlagArgument": false,
+        "ParamFieldName": "trafficQuantity",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "Off",
+        "EnumValues": {
+            "Off": "Off",
+            "Low": "Low",
+            "Medium": "Medium",
+            "High": "High"
+        }
+    },
+    {
+        "DisplayName": "Enable Traffic Collisions",
+        "Category": "Assetto Corsa EVO:sports_motorsports",
+        "Subcategory": "FreeRoam:route:4",
+        "Description": "Only used with AI traffic",
+        "Keywords": "trafficCollisions",
+        "FieldName": "trafficCollisions",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "trafficCollisions",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Spawn",
+        "Category": "Assetto Corsa EVO:sports_motorsports",
+        "Subcategory": "FreeRoam:route:4",
+        "Description": "Random picks one area each time the server starts",
+        "Keywords": "spawnPoint",
+        "FieldName": "spawnPoint",
+        "InputType": "enum",
+        "IsFlagArgument": false,
+        "ParamFieldName": "spawnPoint",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "Random",
+        "EnumValues": {
+            "Random": "Random spawn point",
+            "Touristenfahrten": "Touristenfahrten",
+            "Welcherath": "Welcherath",
+            "Adenau": "Adenau",
+            "Wirft": "Wirft",
+            "Wimbach": "Wimbach",
+            "Herschbroich": "Herschbroich",
+            "Kottenborn": "Kottenborn",
+            "Barweiler": "Barweiler",
+            "Bundesstra\u00dfe": "Bundesstra\u00dfe",
+            "Quiddelbach": "Quiddelbach",
+            "M\u00fcllenbach": "M\u00fcllenbach",
+            "Drees": "Drees",
+            "Honerath": "Honerath"
         }
     },
     {
